@@ -19,12 +19,27 @@ import pathlib
 import re
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from ar import AR  # noqa: E402
+
 FX = 1520.0          # dinars per dollar: official rate for the public since 7 Oct 2026
 YEARS = [2027, 2028, 2029, 2030, 2031]
 TAX = 0.15           # corporate income tax
 LICENCE_IQD = 10e9   # minimum capital for an own payment licence
 MINUS = '−'
 DASH = '–'
+LANG = 'en'          # set by build() while it writes each language's pages
+MISSING = set()
+
+
+def t(text):
+    """The text in the language being built. Arabic comes from model/ar.py."""
+    if LANG == 'en' or re.search('[\u0600-\u06ff]', text):   # already Arabic
+        return text
+    if text not in AR:
+        MISSING.add(text)
+        return text
+    return AR[text]
 
 ROUTES = {
     'b': dict(
@@ -159,11 +174,41 @@ def money(v):
     """$ thousands in, short label out: $71K, $1.6M, a minus sign for losses."""
     sign = MINUS if v <= -0.5 else ''
     a = abs(v)
+    if LANG == 'ar':
+        return ltr(sign, short(a)) + ' دولار'
     if a >= 999.5:
         text = ('%.1f' % (a / 1000)).rstrip('0').rstrip('.') + 'M'
     else:
         text = '%.0fK' % a
     return '%s$%s' % (sign, text)
+
+
+def short(a):
+    """Arabic size without the currency: 2.3 مليون, 660 ألف."""
+    if a >= 999.5:
+        return ('%.1f' % (a / 1000)).rstrip('0').rstrip('.') + ' مليون'
+    return '%.0f ألف' % a
+
+
+def axis(v):
+    """A chart label: the same as money() in English, no currency word in Arabic."""
+    if LANG == 'en':
+        return money(v) if abs(v) >= 0.5 else '$0'
+    if abs(v) < 0.5:
+        return '0'
+    return ltr(MINUS if v < 0 else '', short(abs(v)))
+
+
+def ltr(sign, text):
+    """Keep a minus sign on the left of its number inside Arabic text."""
+    if not sign:
+        return text
+    number, _, word = text.partition(' ')
+    return '\u2066%s%s\u2069 %s' % (sign, number, word)
+
+
+def cents(dollars):
+    return ('%.2f دولار' % dollars) if LANG == 'ar' else '$%.2f' % dollars
 
 
 def cell(v, blank_zero=False):
@@ -202,34 +247,34 @@ def cols_chart(rows, first):
     step = nice_step(top_value)
     top = step * math.ceil(top_value / step - 1e-9)
     out = ['<figure class="chart">',
-           '<figcaption class="chart-title">Revenue and costs by year</figcaption>',
-           '<ul class="legend"><li><span class="sw sw-plan"></span>Revenue</li>'
-           '<li><span class="sw sw-ink"></span>Costs, rewards included</li></ul>',
-           '<div class="cols" role="img" aria-label="Revenue grows from %s in 2027 to %s in 2031. '
-           'Costs, rewards included, grow from %s to %s. %s">'
+           '<figcaption class="chart-title">%s</figcaption>' % t('Revenue and costs by year'),
+           '<ul class="legend"><li><span class="sw sw-plan"></span>%s</li>'
+           '<li><span class="sw sw-ink"></span>%s</li></ul>' % (t('Revenue'), t('Costs, rewards included')),
+           ('<div class="cols" role="img" aria-label="%s">'
+            % t('Revenue grows from %s in 2027 to %s in 2031. Costs, rewards included, grow from %s to %s. %s'))
            % (money(rows[0]['rev']), money(rows[-1]['rev']),
               money(rows[0]['cost'] + rows[0]['rew']), money(rows[-1]['cost'] + rows[-1]['rew']),
-              'The first profitable year is %d.' % first if first else 'No year to 2031 is profitable.'),
+              t('The first profitable year is %d.') % first if first else t('No year to 2031 is profitable.')),
            '<div class="cols-plot">']
     k = 0
     while k * step <= top + 1e-6:
         out.append('<span class="gl" style="bottom:%s"><i>%s</i></span>'
-                   % (pct(100 * k * step / top), money(k * step) if k else '$0'))
+                   % (pct(100 * k * step / top), axis(k * step)))
         k += 1
     out.append('<div class="cols-groups">')
     for n, r in enumerate(rows):
         total = r['cost'] + r['rew']
         out.append('<div class="cols-group" style="--i:%d">'
-                   '<span class="col col-plan" style="--h:%s" tabindex="0" data-tip="%d revenue %s"></span>'
-                   '<span class="col col-ink" style="--h:%s" tabindex="0" data-tip="%d costs %s"></span>'
-                   '</div>' % (n, pct(100 * r['rev'] / top), r['year'], money(r['rev']),
-                               pct(100 * total / top), r['year'], money(total)))
+                   '<span class="col col-plan" style="--h:%s" tabindex="0" data-tip="%s"></span>'
+                   '<span class="col col-ink" style="--h:%s" tabindex="0" data-tip="%s"></span>'
+                   '</div>' % (n, pct(100 * r['rev'] / top), t('%d revenue %s') % (r['year'], money(r['rev'])),
+                               pct(100 * total / top), t('%d costs %s') % (r['year'], money(total))))
     out.append('</div></div>')
     out.append('<div class="cols-x">')
     for r in rows:
-        out.append('<div><b>%d</b><span>%s</span></div>' % (r['year'], money(r['net'])))
+        out.append('<div><b>%d</b><span>%s</span></div>' % (r['year'], axis(r['net'])))
     out.append('</div></div>')
-    out.append('<p class="chart-note">Under each year: profit or loss after rewards and tax.</p>')
+    out.append('<p class="chart-note">%s</p>' % t('Under each year: profit or loss after rewards and tax.'))
     out.append('</figure>')
     return '\n'.join(out)
 
@@ -246,7 +291,7 @@ def line_chart(series, title, note):
     def ypos(v):
         return 100 * (hi - v) / span
 
-    described = '; '.join('%s falls to %s at the end of %d and stands at %s at the end of 2031'
+    described = t('; ').join(t('%s falls to %s at the end of %d and stands at %s at the end of 2031')
                           % (name, money(min(v)), YEARS[v.index(min(v))], money(v[-1]))
                           for name, _, v in series)
     out = ['<figure class="chart">',
@@ -254,14 +299,14 @@ def line_chart(series, title, note):
     if len(series) > 1:
         out.append('<ul class="legend">%s</ul>' % ''.join(
             '<li><span class="sw sw-%s"></span>%s</li>' % (cls, name) for name, cls, _ in series))
-    out.append('<div class="line" role="img" aria-label="Cash counted from zero at the start of 2027. %s.">'
-               % described)
+    out.append('<div class="line" role="img" aria-label="%s">'
+               % (t('Cash counted from zero at the start of 2027. %s.') % described))
     out.append('<div class="line-plot">')
     tick = lo
     while tick <= hi + 1e-6:
         zero = abs(tick) < 1e-6
         out.append('<span class="gl%s" style="top:%s"><i>%s</i></span>'
-                   % (' gl-zero' if zero else '', pct(ypos(tick)), '$0' if zero else money(tick)))
+                   % (' gl-zero' if zero else '', pct(ypos(tick)), axis(0 if zero else tick)))
         tick += step
     out.append('<svg class="line-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">')
     for name, cls, values in series:
@@ -277,12 +322,12 @@ def line_chart(series, title, note):
         for i, v in enumerate(values):
             x = 20 * (i + 1)
             out.append('<span class="dot dot-%s%s%s" style="left:%d%%;top:%s;--i:%d" tabindex="0" '
-                       'data-tip="%s, end of %d: %s"></span>'
+                       'data-tip="%s"></span>'
                        % (cls, ' dot-low' if v == lowest else '', ' tip-r' if x >= 60 else '',
-                          x, pct(ypos(v)), i, name, YEARS[i], money(v)))
-        label = money(values[-1]) if len(series) == 1 else '%s %s' % (name.split()[-1], money(values[-1]))
+                          x, pct(ypos(v)), i, t('%s, end of %d: %s') % (name, YEARS[i], money(v))))
+        label = axis(values[-1]) if len(series) == 1 else '%s %s' % (name.split()[-1], axis(values[-1]))
         out.append('<span class="line-end" style="top:%s">%s</span>' % (pct(ypos(values[-1])), label))
-    out.append('<span class="line-tick" style="left:0">Start</span>')
+    out.append('<span class="line-tick" style="left:0">%s</span>' % t('Start'))
     for i, year in enumerate(YEARS):
         out.append('<span class="line-tick" style="left:%d%%">%d</span>' % (20 * (i + 1), year))
     out.append('</div></div>')
@@ -296,19 +341,19 @@ def pl_table(route, rows):
 
     def line(name, key, cls='', blank=False):
         return '<tr%s><th scope="row">%s</th>%s</tr>' % (
-            ' class="%s"' % cls if cls else '', name,
+            ' class="%s"' % cls if cls else '', t(name),
             ''.join(cell(r[key], blank) for r in rows))
 
     def section(name):
-        return '<tr class="ledger-sec"><th scope="row" colspan="6">%s</th></tr>' % name
+        return '<tr class="ledger-sec"><th scope="row" colspan="6">%s</th></tr>' % t(name)
 
     for r in rows:
         r['other'] = r['ads'] + r['deliv'] + r['partners']
         r['adsdel'] = r['ads'] + r['deliv']
         r['walpart'] = r['wfee'] + r['partners']
     out = ['<table class="ledger ledger-wide">',
-           '<thead><tr><th scope="col">$ thousands</th>%s</tr></thead><tbody>'
-           % ''.join('<th scope="col">%d</th>' % y for y in YEARS)]
+           '<thead><tr><th scope="col">%s</th>%s</tr></thead><tbody>'
+           % (t('$ thousands'), ''.join('<th scope="col">%d</th>' % y for y in YEARS))]
     out.append(section('Activity'))
     if route == 'a':
         out.append(line('Active wallets, year average (thousands)', 'wal'))
@@ -359,7 +404,7 @@ def bars(items):
     for n, (name, value) in enumerate(items):
         out.append('<li class="bars-row" style="--i:%d"><span class="bars-name">%s</span>'
                    '<span class="bars-track"><span class="bars-fill" style="--w:%s"></span></span>'
-                   '<span class="bars-val">%s</span></li>' % (n, name, pct(100 * value / top), money(value)))
+                   '<span class="bars-val">%s</span></li>' % (n, t(name), pct(100 * value / top), money(value)))
     out.append('</ul>')
     return '\n'.join(out)
 
@@ -374,25 +419,26 @@ def cost_bars(route, rows):
 
 def sens_table(cases):
     out = ['<table class="ledger">',
-           '<thead><tr><th scope="col">Case</th><th scope="col">First profitable year</th>'
-           '<th scope="col">Lowest cash point</th><th scope="col">Result in 2031</th></tr></thead><tbody>']
+           '<thead><tr>%s</tr></thead><tbody>' % ''.join(
+               '<th scope="col">%s</th>' % t(h) for h in
+               ('Case', 'First profitable year', 'Lowest cash point', 'Result in 2031'))]
     for name, p in cases:
         rows = run(p)
         s = summary(rows)
-        out.append('<tr><th scope="row">%s</th><td>%s</td><td>%s, end of %d</td><td>%s</td></tr>'
-                   % (name, s['first'] if s['first'] else 'After 2031',
-                      money(s['low']), s['low_year'], money(rows[-1]['net'])))
+        out.append('<tr><th scope="row">%s</th><td>%s</td><td>%s</td><td>%s</td></tr>'
+                   % (t(name), s['first'] if s['first'] else t('After 2031'),
+                      t('%s, end of %d') % (money(s['low']), s['low_year']), money(rows[-1]['net'])))
     out.append('</tbody></table>')
     return '\n'.join(out)
 
 
 def assume_table(rows):
     out = ['<table class="ledger">',
-           '<thead><tr><th scope="col">Input</th><th scope="col">Value in the model</th>'
-           '<th scope="col">Where it comes from</th></tr></thead><tbody>']
+           '<thead><tr>%s</tr></thead><tbody>' % ''.join(
+               '<th scope="col">%s</th>' % t(h) for h in ('Input', 'Value in the model', 'Where it comes from'))]
     for name, value, basis, tag in rows:
         out.append('<tr><th scope="row">%s</th><td>%s<span class="tag">%s</span></td><td>%s</td></tr>'
-                   % (name, value, tag, basis))
+                   % (t(name), value, t(tag), t(basis)))
     out.append('</tbody></table>')
     return '\n'.join(out)
 
@@ -401,7 +447,7 @@ def receipt(lines):
     out = ['<div class="receipt">']
     for name, value, strong in lines:
         out.append('<div class="receipt-row%s"><span>%s</span><span>%s</span></div>'
-                   % (' receipt-sum' if strong else '', name, value))
+                   % (' receipt-sum' if strong else '', t(name), value))
     out.append('</div>')
     return '\n'.join(out)
 
@@ -415,7 +461,7 @@ def funnel(steps):
             count = unit * round(count / unit)
         out.append('<li class="funnel-step" style="--i:%d"><b class="funnel-n">%s</b>'
                    '<span class="funnel-name">%s</span><span class="funnel-note">%s</span></li>'
-                   % (n, thousands(count), label, note))
+                   % (n, thousands(count), t(label), note))
     out.append('</ol>')
     return '\n'.join(out)
 
@@ -451,20 +497,22 @@ def calc(route, p, i):
         out.append('<label class="calc-row"><span class="calc-label">%s</span>'
                    '<output class="calc-val" data-unit="%s"></output>'
                    '<input type="range" data-k="%s" min="%s" max="%s" step="%s" value="%s"></label>'
-                   % (label, unit, key, lo, hi, step, '%g' % value))
+                   % (t(label), unit, key, lo, hi, step, '%g' % value))
     out.append('</div><div class="calc-out" aria-live="polite">')
     for key, label in outs:
-        out.append('<div class="calc-line"><span>%s</span><b data-o="%s">%s</b></div>' % (label, key, DASH))
-    out.append('<div class="calc-result"><span>Result for the month</span><b data-o="result">%s</b></div>' % DASH)
+        out.append('<div class="calc-line"><span>%s</span><b data-o="%s">%s</b></div>' % (t(label), key, DASH))
+    out.append('<div class="calc-result"><span>%s</span><b data-o="result">%s</b></div>' % (t('Result for the month'), DASH))
     out.append('<div class="calc-meter" aria-hidden="true"><span class="calc-meter-fill" data-o="meter"></span></div>')
-    out.append('<p class="calc-even" data-o="even" data-noun="%s"></p>' % even)
+    out.append('<p class="calc-even" data-o="even" data-noun="%s"></p>' % t(even))
     out.append('</div></div>')
     return '\n'.join(out)
 
 
 # ---------- build ----------
 
-def build():
+def model(lang):
+    global LANG
+    LANG = lang
     frag, fig, results = {}, {}, {}
     licence = LICENCE_IQD / FX / 1000
     for route, p in ROUTES.items():
@@ -473,10 +521,10 @@ def build():
         results[route] = (rows, s)
         frag[route + '-cols'] = cols_chart(rows, s['first'])
         frag[route + '-cash'] = line_chart(
-            [('Route ' + route.upper(), 'plan', [r['cum'] for r in rows])],
-            'Cash, counted from zero at the start of 2027',
-            'The gold dot is the lowest point: %s at the end of %d. That is the funding the base case '
-            'needs before the route pays its own way.' % (money(s['low']), s['low_year']))
+            [(t('Route ' + route.upper()), 'plan', [r['cum'] for r in rows])],
+            t('Cash, counted from zero at the start of 2027'),
+            t('The gold dot is the lowest point: %s at the end of %d. That is the funding the base case '
+              'needs before the route pays its own way.') % (money(s['low']), s['low_year']))
         frag[route + '-pl'] = pl_table(route, rows)
         frag[route + '-costbars'] = cost_bars(route, rows)
         frag[route + '-calc'] = calc(route, p, 1)
@@ -485,7 +533,7 @@ def build():
         fig[route + '.mkt2'] = money(two)
         fig[route + '.low'] = money(-s['low'])
         fig[route + '.lowyear'] = str(s['low_year'])
-        fig[route + '.first'] = str(s['first']) if s['first'] else 'after 2031'
+        fig[route + '.first'] = str(s['first']) if s['first'] else t('after 2031')
         fig[route + '.rew5'] = money(s['rew5'])
         fig[route + '.spend5'] = money(s['spend5'])
         fig[route + '.rev5'] = money(s['rev5'])
@@ -514,21 +562,21 @@ def build():
     ops = order * b['ops']
     left = comm - back - ops
     frag['b-unit'] = receipt([
-        ('Average order', iqd(order) + ' IQD', False),
-        ('Commission at %s' % pct(100 * b['comm']), iqd(comm), False),
+        ('Average order', t('%s IQD') % iqd(order), False),
+        (t('Commission at %s') % pct(100 * b['comm']), iqd(comm), False),
         ('Points back, a quarter of it', iqd(back), True),
         ('Payments, returns and fraud', iqd(ops), False),
         ('Left for the team and marketing', iqd(left), False)])
     buyers = b['orders'][0] / b['buyer_orders']
     cac = b['mkt'][0] / buyers
-    fig['b.unitleft'] = '$%.2f' % (left / FX)
-    fig['b.cac'] = '$%.2f' % cac
+    fig['b.unitleft'] = cents(left / FX)
+    fig['b.cac'] = cents(cac)
     fig['b.payorders'] = '%d' % math.ceil(cac / (left / FX))
     frag['b-funnel'] = funnel([
-        (buyers / 0.25 / 0.04, 'people reached', 'in the launch city, on social apps'),
-        (buyers / 0.25, 'installs', '4% of those reached'),
-        (buyers, 'first orders', '25% of installs'),
-        (b['orders'][0], 'delivered orders', '%d orders per buyer in the year' % b['buyer_orders'])])
+        (buyers / 0.25 / 0.04, 'people reached', t('in the launch city, on social apps')),
+        (buyers / 0.25, 'installs', t('4% of those reached')),
+        (buyers, 'first orders', t('25% of installs')),
+        (b['orders'][0], 'delivered orders', t('%d orders per buyer in the year') % b['buyer_orders'])])
 
     # Route A: one wallet-month, the 2028 funnel, cost of an active wallet
     paid = a['wvol'][1] * FX
@@ -537,66 +585,66 @@ def build():
     cback = fee * a['rew']
     wleft = fee - prov - cback
     frag['a-unit'] = receipt([
-        ('Paid through one active wallet in a month', iqd(paid) + ' IQD', False),
-        ('Fee at %s' % pct(100 * a['fee']), iqd(fee), False),
+        ('Paid through one active wallet in a month', t('%s IQD') % iqd(paid), False),
+        (t('Fee at %s') % pct(100 * a['fee']), iqd(fee), False),
         ("The provider's and agents' share", iqd(prov), False),
         ('Coin-back, a quarter of the fee', iqd(cback), True),
         ('Left for the team and marketing', iqd(wleft), False)])
     active_end = a['gate2']                         # the Gate 2 target for the end of 2028
     registered = active_end / a['active_share']
     wcac = (a['mkt'][0] + a['mkt'][1]) / active_end
-    fig['a.unitleft'] = '$%.2f' % (wleft / FX)
-    fig['a.cac'] = '$%.2f' % wcac
+    fig['a.unitleft'] = cents(wleft / FX)
+    fig['a.cac'] = cents(wcac)
     fig['a.payback'] = '%d' % round(wcac / (wleft / FX))
     frag['a-funnel'] = funnel([
-        (registered, 'wallets registered', 'by the end of 2028'),
-        (registered * 0.7, 'identity checked', '70% finish the check'),
-        (registered * 0.45, 'first top-up', '45% put dinars in'),
-        (active_end, 'active in a month', '%d%% of registered' % round(100 * a['active_share']))])
+        (registered, 'wallets registered', t('by the end of 2028')),
+        (registered * 0.7, 'identity checked', t('70% finish the check')),
+        (registered * 0.45, 'first top-up', t('45% put dinars in')),
+        (active_end, 'active in a month', t('%d%% of registered') % round(100 * a['active_share']))])
 
     frag['b-assume'] = assume_table([
-        ('Exchange rate', '%s IQD to the dollar' % fig['fx'],
+        ('Exchange rate', t('%s IQD to the dollar') % fig['fx'],
          'The official rate for the public since 7 October 2026. Exchange shops sell near 1,670.', 'checked'),
-        ('Average order', '%s IQD in 2027, up 1,000 a year' % iqd(b['aov_iqd'][0]),
-         'About $%d. No public figure for Iraq was found.' % round(b['aov_iqd'][0] / FX), 'assumed'),
-        ('Commission', '%s of the order' % pct(100 * b['comm']),
+        ('Average order', t('%s IQD in 2027, up 1,000 a year') % iqd(b['aov_iqd'][0]),
+         t('About $%d. No public figure for Iraq was found.') % round(b['aov_iqd'][0] / FX), 'assumed'),
+        ('Commission', t('%s of the order') % pct(100 * b['comm']),
          'Regional marketplaces are reported to charge 5% to 20% by category.', 'reported'),
-        ('Points back', '%s of commission' % pct(100 * b['rew']),
+        ('Points back', t('%s of commission') % pct(100 * b['rew']),
          'The building-stage rule on this page. The 50% stage starts the year after the first profit.', 'plan rule'),
-        ('Payments, returns and fraud', '%s of sales' % pct(100 * b['ops']),
+        ('Payments, returns and fraud', t('%s of sales') % pct(100 * b['ops']),
          'ZainCash publishes 0.6% to 1% for its merchant gateway. The rest covers refunds and refused parcels.', 'assumed'),
-        ('Delivery', '%s IQD kept per order from 2028' % iqd(b['deliv_iqd'][1]),
+        ('Delivery', t('%s IQD kept per order from 2028') % iqd(b['deliv_iqd'][1]),
          'The buyer pays the courier. Couriers charge 5,000 to 8,000 IQD between provinces.', 'assumed'),
-        ('Ads and store tools', '0.5% of sales in 2028, 1.5% from 2030',
+        ('Ads and store tools', t('0.5% of sales in 2028, 1.5% from 2030'),
          'Sold to merchants from Phase 2.', 'assumed'),
-        ('Wallet, from mid 2029', '%s fee, of which Sumer keeps %d%%' % (pct(100 * b['fee']), round(100 * b['share'][2])),
+        ('Wallet, from mid 2029', t('%s fee, of which Sumer keeps %d%%') % (pct(100 * b['fee']), round(100 * b['share'][2])),
          'Run as a licensed provider\'s agent. The provider sets the split.', 'assumed'),
-        ('Team cost', '$%s a person a month in 2027, up $100 a year' % format(b['pc'][0], ','),
+        ('Team cost', t('$%s a person a month in 2027, up $100 a year') % format(b['pc'][0], ','),
          'Includes the employer\'s 12% social security. One salary survey puts a software engineer\'s median pay near $1,260 a month.', 'reported'),
-        ('Tax', '15% of profit',
+        ('Tax', t('15% of profit'),
          'Iraq\'s corporate income tax rate. No relief for earlier losses is counted.', 'checked'),
     ])
     frag['a-assume'] = assume_table([
-        ('Exchange rate', '%s IQD to the dollar' % fig['fx'],
+        ('Exchange rate', t('%s IQD to the dollar') % fig['fx'],
          'The official rate for the public since 7 October 2026. Exchange shops sell near 1,670.', 'checked'),
-        ('Fee on payments', '%s of the amount' % pct(100 * a['fee']),
+        ('Fee on payments', t('%s of the amount') % pct(100 * a['fee']),
          'ZainCash publishes 0.6% for companies and 1% for small merchants. M-PESA earned 0.60% on chargeable payments in its last year.', 'assumed'),
-        ('Sumer\'s share of the fee', '%d%% as an agent, %d%% under its own licence'
+        ('Sumer\'s share of the fee', t('%d%% as an agent, %d%% under its own licence')
          % (round(100 * a['share'][0]), round(100 * a['share'][4])),
          'The provider sets the agent split. Own agents and banks still take a part after the licence.', 'assumed'),
-        ('Coin-back', '%s of the fee' % pct(100 * a['rew']),
+        ('Coin-back', t('%s of the fee') % pct(100 * a['rew']),
          'The building-stage rule on this page. The 50% stage starts the year after the first profit.', 'plan rule'),
-        ('Paid per active wallet', '$%d a month in 2027, $%d by 2031' % (a['wvol'][0], a['wvol'][4]),
+        ('Paid per active wallet', t('$%d a month in 2027, $%d by 2031') % (a['wvol'][0], a['wvol'][4]),
          'ZainCash users averaged about 35 transactions each in 2024.', 'assumed'),
-        ('Wallets active in a month', '%d%% of those registered' % round(100 * a['active_share']),
+        ('Wallets active in a month', t('%d%% of those registered') % round(100 * a['active_share']),
          'GSMA counts 25.7% of the world\'s mobile money accounts as active in a month.', 'assumed'),
-        ('Marketplace, from 2029', '%s commission' % pct(100 * a['comm']),
+        ('Marketplace, from 2029', t('%s commission') % pct(100 * a['comm']),
          'The same order economics as Route B.', 'assumed'),
-        ('Team cost', '$%s a person a month in 2027' % format(a['pc'][0], ','),
+        ('Team cost', t('$%s a person a month in 2027') % format(a['pc'][0], ','),
          'Compliance and payments staff cost more. Includes the employer\'s 12% social security.', 'reported'),
-        ('Tax', '15% of profit',
+        ('Tax', t('15% of profit'),
          'Iraq\'s corporate income tax rate. No relief for earlier losses is counted.', 'checked'),
-        ('Licence capital', '10 billion IQD, about %s' % fig['licence'],
+        ('Licence capital', t('10 billion IQD, about %s') % fig['licence'],
          'Held as capital for an own licence. It is not spent, so it sits outside the table below.', 'checked'),
     ])
 
@@ -626,15 +674,30 @@ def build():
 
     ra, rb = results['a'][0], results['b'][0]
     frag['x-cash'] = line_chart(
-        [('Route A', 'a', [r['cum'] for r in ra]), ('Route B', 'b', [r['cum'] for r in rb])],
-        'Cash, counted from zero at the start of 2027',
-        'Each line is the money a route has used up after its revenue, rewards and tax. '
-        'Gold dots mark the lowest points. Route A\'s licence capital is not in the line.')
+        [(t('Route A'), 'a', [r['cum'] for r in ra]), (t('Route B'), 'b', [r['cum'] for r in rb])],
+        t('Cash, counted from zero at the start of 2027'),
+        t('Each line is the money a route has used up after its revenue, rewards and tax. '
+          'Gold dots mark the lowest points. Route A\'s licence capital is not in the line.'))
+    return frag, fig, results
 
+
+def build():
     root = pathlib.Path(__file__).resolve().parent.parent
+    for lang, prefix in (('en', ''), ('ar', 'ar/')):
+        frag, fig, results = model(lang)
+        write_pages(root, prefix, frag, fig)
+    if MISSING:
+        sys.exit('No Arabic in model/ar.py for:\n  ' + '\n  '.join(sorted(MISSING)))
+    report(*model('en')[::2])
+
+
+def write_pages(root, prefix, frag, fig):
     used = set()
     for page in ('index.html', 'route-a.html', 'route-b.html'):
+        page = prefix + page
         path = root / page
+        if not path.exists():
+            continue
         html = path.read_text(encoding='utf-8')
 
         def block(m):
@@ -652,6 +715,12 @@ def build():
         html = re.sub(r'<!--model:([\w-]+)-->.*?<!--/model:\1-->', block, html, flags=re.S)
         html = re.sub(r'(<span data-m="([\w.]+)">)(.*?)(</span>)', figure, html, flags=re.S)
         path.write_text(html, encoding='utf-8')
+    unused = sorted(set(frag) - used)
+    if unused:
+        print('Blocks not placed on any %spage: %s' % (prefix, ', '.join(unused)))
+
+
+def report(frag, results):
 
     for route in ('b', 'a'):
         rows, s = results[route]
@@ -661,9 +730,6 @@ def build():
             print('  %d  revenue %-7s costs %-7s rewards %-7s result %-8s cash %s'
                   % (r['year'], money(r['rev']), money(r['cost']), money(r['rew']),
                      money(r['net']), money(r['cum'])))
-    unused = sorted(set(frag) - used)
-    if unused:
-        print('Blocks not placed on any page:', ', '.join(unused))
 
 
 if __name__ == '__main__':

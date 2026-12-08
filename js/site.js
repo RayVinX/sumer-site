@@ -5,6 +5,7 @@
   var root = document.documentElement;
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   root.classList.add('js');
+  var arabic = root.lang === 'ar';
 
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
 
@@ -52,7 +53,7 @@
 
   /* big figures count up once, when they come into view */
   function countUp(el) {
-    var parts = el.textContent.trim().match(/^([$−]*)(\d[\d,]*(?:\.\d+)?)(\D*)$/);
+    var parts = el.textContent.trim().match(/^(\u2066?[$−]*)(\d[\d,]*(?:\.\d+)?)(\D*)$/);
     if (!parts || el.hasAttribute('data-still')) { return; }
     var target = parseFloat(parts[2].replace(/,/g, ''));
     if (!(target >= 3)) { return; }
@@ -107,9 +108,11 @@
         if (!entry.isIntersecting || !chip) { return; }
         each(chips, function (other) { other.removeAttribute('aria-current'); });
         chip.setAttribute('aria-current', 'true');
-        var left = chip.offsetLeft - (strip.clientWidth - chip.offsetWidth) / 2;
-        if (strip.scrollTo) { strip.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' }); }
-        else { strip.scrollLeft = left; }
+        /* measured on screen, so it works in either direction */
+        var box = chip.getBoundingClientRect(), frame = strip.getBoundingClientRect();
+        var shift = (box.left + box.width / 2) - (frame.left + frame.width / 2);
+        if (strip.scrollBy) { strip.scrollBy({ left: shift, behavior: reduce ? 'auto' : 'smooth' }); }
+        else { strip.scrollLeft += shift; }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     each(document.querySelectorAll('main section[id]'), function (section) { reader.observe(section); });
@@ -120,6 +123,12 @@
     var sign = value <= -0.5 ? '−' : '';
     var size = Math.abs(value);
     var text;
+    if (arabic) {
+      if (size >= 999500) { text = (size / 1e6).toFixed(1).replace(/\.0$/, '') + ' مليون'; }
+      else if (size >= 1000) { text = Math.round(size / 1000) + ' ألف'; }
+      else { text = String(Math.round(size)); }
+      return (sign ? '\u2066' + sign + text.replace(' ', '\u2069 ') : text) + ' دولار';
+    }
     if (size >= 999500) { text = (size / 1e6).toFixed(1).replace(/\.0$/, '') + 'M'; }
     else if (size >= 1000) { text = Math.round(size / 1000) + 'K'; }
     else { text = String(Math.round(size)); }
@@ -137,7 +146,8 @@
         var shown = input.parentNode.querySelector('.calc-val');
         var number = (+input.value).toLocaleString('en-US');
         v[input.dataset.k] = +input.value;
-        shown.textContent = shown.dataset.unit === 'K' ? '$' + number + 'K' : number + shown.dataset.unit;
+        if (shown.dataset.unit === 'K') { shown.textContent = arabic ? number + ' ألف دولار' : '$' + number + 'K'; }
+        else { shown.textContent = number + shown.dataset.unit; }
       });
       var fixed = v.f * 1000;
       var gross = v.n * v.v * (v.r / 100) / fx;            // commission, or the whole fee
@@ -153,6 +163,13 @@
       out('meter').style.width = Math.max(0, Math.min(100, 100 * margin / fixed)) + '%';
       var even = out('even');
       var noun = even.getAttribute('data-noun');
+      var count = margin > 0 ? (Math.ceil(fixed / (margin / v.n) / 500) * 500).toLocaleString('en-US') : '';
+      if (arabic) {
+        even.textContent = margin > 0
+          ? 'التعادل عند ' + count + ' ' + noun + '، مع بقاء المؤشرات الثلاثة الأخرى كما هي.'
+          : 'بهذه النسب لا يغطي أي عدد التكاليف.';
+        return;
+      }
       even.textContent = margin > 0
         ? 'Break-even at ' + (Math.ceil(fixed / (margin / v.n) / 500) * 500).toLocaleString('en-US') + ' ' + noun + ', with the other three sliders left alone.'
         : 'At these rates no number of ' + noun + ' covers the costs.';
