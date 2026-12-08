@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Sumer Route B</title>
-<meta name="claude:search" content="The full plan for Route B of Sumer, an Iraqi super-app: a marketplace first, with Almozan reward points on top of existing licensed wallets. Covers the points rules, the staged 90% give-back, the twelve services by phase, a staircase roadmap with gates, licences, costs, risks and the first 90 days. Bold poster design on a lapis blue ground with animated diagrams. Also a business plan or pitch page.">
+<meta name="claude:search" content="The full plan for Route B of Sumer, an Iraqi super-app: a marketplace first, with Almozan reward points on top of existing licensed wallets. Covers the points rules, the staged 90% give-back, the twelve services by phase, a staircase roadmap with gates and a quarter-by-quarter plan, licences, a five-year money model with expenses and profit, a marketing plan, case studies of Alipay, Mercado Libre, Jumia, Miswag and Lezzoo, risks and the first 90 days. Bold poster design on a lapis blue ground with animated diagrams. Also a business plan or pitch page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -25,6 +25,21 @@
     </ul>
   </nav>
 </header>
+<nav class="chips" aria-label="Sections of this plan">
+  <ul class="chips-list">
+    <li><a class="chip" href="#idea">The idea</a></li>
+    <li><a class="chip" href="#ninety">The 90%</a></li>
+    <li><a class="chip" href="#services">Services</a></li>
+    <li><a class="chip" href="#climb">Roadmap</a></li>
+    <li><a class="chip" href="#licences">Licences</a></li>
+    <li><a class="chip" href="#money">Money</a></li>
+    <li><a class="chip" href="#marketing">Marketing</a></li>
+    <li><a class="chip" href="#cases">Case studies</a></li>
+    <li><a class="chip" href="#rivals">Rivals</a></li>
+    <li><a class="chip" href="#risks">Risks</a></li>
+    <li><a class="chip" href="#start">First 90 days</a></li>
+  </ul>
+</nav>
 
 <main>
   <section class="rhero">
@@ -38,22 +53,22 @@
         <div class="rhero-letter" aria-hidden="true">B</div>
       </div>
       <div class="facts">
-        <div class="fact"><span class="fact-n">$150–300K</span>estimated cash to reach a working marketplace</div>
+        <div class="fact"><span class="fact-n"><span data-m="b.low">$2.3M</span></span>used up before Sumer pays its own way, in the model's base case</div>
         <div class="fact"><span class="fact-n">25%</span>of Sumer's commission returned as points, from the first order</div>
         <div class="fact"><span class="fact-n">1 city</span>at launch: Baghdad, unless the team's merchant contacts are stronger elsewhere</div>
-        <div class="fact"><span class="fact-n">Phase 3</span>when the dinar wallet opens, under a partner's licence or Sumer's own</div>
+        <div class="fact"><span class="fact-n" data-still><span data-m="b.first">2031</span></span>the first profitable year, if orders grow as planned</div>
       </div>
     </div>
   </section>
   <div class="frieze" aria-hidden="true"></div>
 
-  <section class="block">
+  <section class="block" id="idea">
     <div class="wrap">
       <h2 class="shout">What Almozan becomes</h2>
       <p class="lede">Reward points. One point is one dinar of discount inside Sumer. Money itself stays in Iraqi dinars, on rails the Central Bank already licenses.</p>
       <div class="stack">
         <div class="tablet">
-          <figure class="fig">
+          <figure class="fig has-hops">
             <div class="fig-scroll">
               <svg class="fig-svg" viewBox="0 0 900 350" role="img" aria-label="The buyer pays in dinars through a licensed wallet or cash. The wallet pays the merchant and pays Sumer its commission. Sumer issues points to the buyer and the merchant after delivery.">
                 <defs>
@@ -82,8 +97,16 @@
                 <text class="t-edge" x="464" y="192">commission</text>
                 <text class="t-edge" x="245" y="266" text-anchor="middle">points after delivery</text>
                 <text class="t-edge" x="655" y="266" text-anchor="middle">points after delivery</text>
+                <circle class="coin-run" r="8" style="offset-path:path('M340 280H150V152')"/>
+                <circle class="coin-run" r="8" style="offset-path:path('M560 280H750V152')"/>
               </svg>
             </div>
+            <ol class="hops">
+              <li class="hop"><span class="hop-box">Buyer</span><span class="hop-link">pays in dinars</span><span class="hop-box">Licensed wallet or cash</span></li>
+              <li class="hop"><span class="hop-box">Licensed wallet or cash</span><span class="hop-link">dinars, less commission</span><span class="hop-box">Merchant</span></li>
+              <li class="hop"><span class="hop-box">Licensed wallet or cash</span><span class="hop-link">commission</span><span class="hop-box hop-box-plan">Sumer</span></li>
+              <li class="hop"><span class="hop-box hop-box-plan">Sumer</span><span class="hop-link hop-plan">points after delivery<i class="hop-coin"></i></span><span class="hop-box">Buyer and merchant</span></li>
+            </ol>
             <figcaption class="fig-cap">Thin black lines are dinars and thick blue lines are points. Customer money never sits in Sumer's accounts. With cash on delivery, Sumer invoices the merchant for its commission instead.</figcaption>
           </figure>
         </div>
@@ -107,7 +130,7 @@
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="ninety">
     <div class="wrap">
       <h2 class="shout">The 90%, in three stages</h2>
       <p class="lede">The promise stays. It is paid on what people do in the app, never on what they hold, and it climbs to 90% as the company can afford it.</p>
@@ -169,7 +192,7 @@
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="services">
     <div class="wrap">
       <h2 class="shout">Twelve services, four phases</h2>
       <p class="lede">All twelve services from the paper stay. Sumer builds the marketplace core itself and brings the regulated services in through licensed partners.</p>
@@ -224,7 +247,7 @@
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="climb">
     <div class="wrap">
       <h2 class="shout">The climb</h2>
       <p class="lede">Sumer moves up a step only when the gate before it is passed, whatever the calendar says.</p>
@@ -267,10 +290,62 @@
         <li class="gate"><span class="gate-name">Gate 4</span>The dinar wallet is live and Sumer has completed its first profitable year.</li>
       </ol>
       <p class="small" style="margin-top:16px">Dates assume a start in January 2027. The gate numbers are proposed targets for the founder to adjust.</p>
+      <h3 class="sub-shout">The first eight quarters</h3>
+      <div class="quarters">
+        <article class="q"><h4 class="q-head"><span>Q1 2027</span><span class="q-tag">Step 0</span></h4><dl class="q-list">
+          <dt>Product</dt><dd>First version built: listings, the order flow, chat and the points ledger.</dd>
+          <dt>Merchants</dt><dd>30 letters of intent signed.</dd>
+          <dt>Legal</dt><dd>Company registered. Legal and Sharia opinions in hand. Trademark filed.</dd>
+          <dt>Team</dt><dd>4 people.</dd>
+        </dl></article>
+        <article class="q"><h4 class="q-head"><span>Q2 2027</span><span class="q-tag">Step 1</span></h4><dl class="q-list">
+          <dt>Product</dt><dd>Public launch in one city, with cash on delivery and one gateway.</dd>
+          <dt>Merchants</dt><dd>100 live stores, each checked in person.</dd>
+          <dt>Growth</dt><dd>Referral points on. First creator videos. About 1,000 orders a month.</dd>
+          <dt>Team</dt><dd>7 people.</dd>
+        </dl></article>
+        <article class="q"><h4 class="q-head"><span>Q3 2027</span><span class="q-tag">Step 1</span></h4><dl class="q-list">
+          <dt>Product</dt><dd>Second gateway, a seller dashboard, ratings and the returns flow.</dd>
+          <dt>Merchants</dt><dd>200 stores.</dd>
+          <dt>Growth</dt><dd>About 3,500 orders a month.</dd>
+          <dt>Team</dt><dd>8 people.</dd>
+        </dl></article>
+        <article class="q"><h4 class="q-head"><span>Q4 2027</span><span class="q-tag">Gate 2</span></h4><dl class="q-list">
+          <dt>Product</dt><dd>Arabic AI help for search and support.</dd>
+          <dt>Merchants</dt><dd>300 active stores.</dd>
+          <dt>Growth</dt><dd>10,000 monthly buyers, 30% ordering again within 60 days.</dd>
+          <dt>Money</dt><dd>Seed round opened on the Gate 2 numbers.</dd>
+        </dl></article>
+        <article class="q"><h4 class="q-head"><span>Q1 2028</span><span class="q-tag">Step 2</span></h4><dl class="q-list">
+          <dt>Product</dt><dd>Promoted listings go on sale.</dd>
+          <dt>Merchants</dt><dd>The second city opens with 100 stores.</dd>
+          <dt>Growth</dt><dd>About 15,000 orders a month.</dd>
+          <dt>Team</dt><dd>12 people. Seed round closed.</dd>
+        </dl></article>
+        <article class="q"><h4 class="q-head"><span>Q2 2028</span><span class="q-tag">Step 2</span></h4><dl class="q-list">
+          <dt>Product</dt><dd>Courier tracking inside the app.</dd>
+          <dt>Merchants</dt><dd>600 stores across two cities.</dd>
+          <dt>Growth</dt><dd>About 20,000 orders a month.</dd>
+          <dt>Team</dt><dd>16 people.</dd>
+        </dl></article>
+        <article class="q"><h4 class="q-head"><span>Q3 2028</span><span class="q-tag">Step 2</span></h4><dl class="q-list">
+          <dt>Product</dt><dd>Paid store tools.</dd>
+          <dt>Merchants</dt><dd>The third city opens.</dd>
+          <dt>Growth</dt><dd>About 30,000 orders a month.</dd>
+          <dt>Team</dt><dd>20 people.</dd>
+        </dl></article>
+        <article class="q"><h4 class="q-head"><span>Q4 2028</span><span class="q-tag">Step 2</span></h4><dl class="q-list">
+          <dt>Product</dt><dd>Wallet route studied. Talks open with licensed providers.</dd>
+          <dt>Merchants</dt><dd>1,200 stores across three cities.</dd>
+          <dt>Growth</dt><dd>About 45,000 orders a month.</dd>
+          <dt>Team</dt><dd>24 people.</dd>
+        </dl></article>
+      </div>
+      <p class="small" style="margin-top:20px">The order and team numbers add up to the model's totals for 2027 and 2028. Spending in the model, rewards included, is <span data-m="b.spend27">$293K</span> in 2027 and <span data-m="b.spend28">$1.2M</span> in 2028.</p>
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="licences">
     <div class="wrap">
       <h2 class="shout">Licences</h2>
       <p class="lede">Sumer needs two licences of its own to launch. Every financial activity runs under a partner's licence until Phase 3.</p>
@@ -293,22 +368,220 @@
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="money">
     <div class="wrap">
       <h2 class="shout">Money and team</h2>
-      <p class="lede">The plan needs no large capital until the wallet decision in Phase 3. Every cash figure here is a planning estimate.</p>
+      <p class="lede">In the base case Route B uses up <span data-m="b.low">$2.3M</span> before it pays its own way, and its first profitable year is <span data-m="b.first">2031</span>. Every figure comes from a model whose inputs are listed below.</p>
       <div class="stack">
+        <div class="facts">
+          <div class="fact"><span class="fact-n"><span data-m="b.low">$2.3M</span></span>the lowest cash point, at the end of <span data-m="b.lowyear">2030</span></div>
+          <div class="fact"><span class="fact-n" data-still><span data-m="b.first">2031</span></span>the first profitable year</div>
+          <div class="fact"><span class="fact-n"><span data-m="b.rev31">$8.7M</span></span>revenue in 2031</div>
+          <div class="fact"><span class="fact-n"><span data-m="b.rew5">$3.5M</span></span>returned to buyers and merchants as points over five years</div>
+        </div>
+        <div class="split">
+          <div class="tablet">
+            <!--model:b-cols-->
+<figure class="chart">
+<figcaption class="chart-title">Revenue and costs by year</figcaption>
+<ul class="legend"><li><span class="sw sw-plan"></span>Revenue</li><li><span class="sw sw-ink"></span>Costs, rewards included</li></ul>
+<div class="cols" role="img" aria-label="Revenue grows from $71K in 2027 to $8.7M in 2031. Costs, rewards included, grow from $293K to $8.4M. The first profitable year is 2031.">
+<div class="cols-plot">
+<span class="gl" style="bottom:0%"><i>$0</i></span>
+<span class="gl" style="bottom:20%"><i>$2M</i></span>
+<span class="gl" style="bottom:40%"><i>$4M</i></span>
+<span class="gl" style="bottom:60%"><i>$6M</i></span>
+<span class="gl" style="bottom:80%"><i>$8M</i></span>
+<span class="gl" style="bottom:100%"><i>$10M</i></span>
+<div class="cols-groups">
+<div class="cols-group" style="--i:0"><span class="col col-plan" style="--h:0.71%" tabindex="0" data-tip="2027 revenue $71K"></span><span class="col col-ink" style="--h:2.93%" tabindex="0" data-tip="2027 costs $293K"></span></div>
+<div class="cols-group" style="--i:1"><span class="col col-plan" style="--h:6.37%" tabindex="0" data-tip="2028 revenue $637K"></span><span class="col col-ink" style="--h:11.77%" tabindex="0" data-tip="2028 costs $1.2M"></span></div>
+<div class="cols-group" style="--i:2"><span class="col col-plan" style="--h:23.36%" tabindex="0" data-tip="2029 revenue $2.3M"></span><span class="col col-ink" style="--h:32.11%" tabindex="0" data-tip="2029 costs $3.2M"></span></div>
+<div class="cols-group" style="--i:3"><span class="col col-plan" style="--h:52.41%" tabindex="0" data-tip="2030 revenue $5.2M"></span><span class="col col-ink" style="--h:59.18%" tabindex="0" data-tip="2030 costs $5.9M"></span></div>
+<div class="cols-group" style="--i:4"><span class="col col-plan" style="--h:87.19%" tabindex="0" data-tip="2031 revenue $8.7M"></span><span class="col col-ink" style="--h:84.21%" tabindex="0" data-tip="2031 costs $8.4M"></span></div>
+</div></div>
+<div class="cols-x">
+<div><b>2027</b><span>−$222K</span></div>
+<div><b>2028</b><span>−$540K</span></div>
+<div><b>2029</b><span>−$875K</span></div>
+<div><b>2030</b><span>−$676K</span></div>
+<div><b>2031</b><span>$253K</span></div>
+</div></div>
+<p class="chart-note">Under each year: profit or loss after rewards and tax.</p>
+</figure>
+<!--/model:b-cols-->
+          </div>
+          <div class="tablet">
+            <!--model:b-cash-->
+<figure class="chart">
+<figcaption class="chart-title">Cash, counted from zero at the start of 2027</figcaption>
+<div class="line" role="img" aria-label="Cash counted from zero at the start of 2027. Route B falls to −$2.3M at the end of 2030 and stands at −$2.1M at the end of 2031.">
+<div class="line-plot">
+<span class="gl" style="top:100%"><i>−$2.5M</i></span>
+<span class="gl" style="top:80%"><i>−$2M</i></span>
+<span class="gl" style="top:60%"><i>−$1.5M</i></span>
+<span class="gl" style="top:40%"><i>−$1M</i></span>
+<span class="gl" style="top:20%"><i>−$500K</i></span>
+<span class="gl gl-zero" style="top:0%"><i>$0</i></span>
+<svg class="line-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<path class="line-area area-plan" d="M0.00,0.00 L20.00,8.89 L40.00,30.48 L60.00,65.48 L80.00,92.53 L100.00,82.40 L100,0.00 L0,0.00 Z"/>
+<path class="line-path line-plan" d="M0.00,0.00 L20.00,8.89 L40.00,30.48 L60.00,65.48 L80.00,92.53 L100.00,82.40"/>
+</svg>
+<span class="dot dot-plan" style="left:20%;top:8.89%;--i:0" tabindex="0" data-tip="Route B, end of 2027: −$222K"></span>
+<span class="dot dot-plan" style="left:40%;top:30.48%;--i:1" tabindex="0" data-tip="Route B, end of 2028: −$762K"></span>
+<span class="dot dot-plan tip-r" style="left:60%;top:65.48%;--i:2" tabindex="0" data-tip="Route B, end of 2029: −$1.6M"></span>
+<span class="dot dot-plan dot-low tip-r" style="left:80%;top:92.53%;--i:3" tabindex="0" data-tip="Route B, end of 2030: −$2.3M"></span>
+<span class="dot dot-plan tip-r" style="left:100%;top:82.4%;--i:4" tabindex="0" data-tip="Route B, end of 2031: −$2.1M"></span>
+<span class="line-end" style="top:82.4%">−$2.1M</span>
+<span class="line-tick" style="left:0">Start</span>
+<span class="line-tick" style="left:20%">2027</span>
+<span class="line-tick" style="left:40%">2028</span>
+<span class="line-tick" style="left:60%">2029</span>
+<span class="line-tick" style="left:80%">2030</span>
+<span class="line-tick" style="left:100%">2031</span>
+</div></div>
+<p class="chart-note">The gold dot is the lowest point: −$2.3M at the end of 2030. That is the funding the base case needs before the route pays its own way.</p>
+</figure>
+<!--/model:b-cash-->
+          </div>
+        </div>
+        <div class="tablet">
+          <h3 class="tablet-title">Five years, line by line</h3>
+          <p class="scroll-hint">Swipe the table sideways to see all five years.</p>
+          <div class="scroll">
+            <!--model:b-pl-->
+<table class="ledger ledger-wide">
+<thead><tr><th scope="col">$ thousands</th><th scope="col">2027</th><th scope="col">2028</th><th scope="col">2029</th><th scope="col">2030</th><th scope="col">2031</th></tr></thead><tbody>
+<tr class="ledger-sec"><th scope="row" colspan="6">Activity</th></tr>
+<tr><th scope="row">Delivered orders (thousands)</th><td>45</td><td>330</td><td>1,100</td><td>2,100</td><td>3,200</td></tr>
+<tr><th scope="row">Sales through Sumer</th><td>888</td><td>6,730</td><td>23,158</td><td>45,592</td><td>71,579</td></tr>
+<tr><th scope="row">Active wallets, year average (thousands)</th><td>–</td><td>–</td><td>10</td><td>100</td><td>220</td></tr>
+<tr><th scope="row">People, year average</th><td>7</td><td>18</td><td>32</td><td>55</td><td>75</td></tr>
+<tr class="ledger-sec"><th scope="row" colspan="6">Revenue</th></tr>
+<tr><th scope="row">Commission on orders</th><td>71</td><td>538</td><td>1,853</td><td>3,647</td><td>5,726</td></tr>
+<tr><th scope="row">Ads, store tools and delivery margin</th><td>–</td><td>99</td><td>449</td><td>1,098</td><td>1,705</td></tr>
+<tr><th scope="row">Wallet fees and partner services</th><td>–</td><td>–</td><td>35</td><td>496</td><td>1,287</td></tr>
+<tr class="ledger-total"><th scope="row">Total revenue</th><td>71</td><td>637</td><td>2,336</td><td>5,241</td><td>8,719</td></tr>
+<tr class="ledger-sec"><th scope="row" colspan="6">Costs</th></tr>
+<tr><th scope="row">People</th><td>113</td><td>324</td><td>614</td><td>1,122</td><td>1,620</td></tr>
+<tr><th scope="row">Marketing</th><td>60</td><td>380</td><td>1,000</td><td>1,600</td><td>2,100</td></tr>
+<tr><th scope="row">Technology</th><td>25</td><td>60</td><td>150</td><td>300</td><td>400</td></tr>
+<tr><th scope="row">Legal, licences and audit</th><td>35</td><td>50</td><td>120</td><td>200</td><td>250</td></tr>
+<tr><th scope="row">Payments, returns and fraud</th><td>22</td><td>168</td><td>579</td><td>1,140</td><td>1,789</td></tr>
+<tr><th scope="row">Office and admin</th><td>20</td><td>60</td><td>120</td><td>200</td><td>260</td></tr>
+<tr><th scope="row">Wallet rollout</th><td>–</td><td>–</td><td>150</td><td>300</td><td>200</td></tr>
+<tr class="ledger-total"><th scope="row">Total costs before rewards</th><td>276</td><td>1,042</td><td>2,733</td><td>4,862</td><td>6,619</td></tr>
+<tr class="ledger-sec"><th scope="row" colspan="6">Result</th></tr>
+<tr><th scope="row">Profit before rewards</th><td>−205</td><td>−405</td><td>−397</td><td>380</td><td>2,099</td></tr>
+<tr><th scope="row">Points returned to users</th><td>18</td><td>135</td><td>478</td><td>1,056</td><td>1,801</td></tr>
+<tr><th scope="row">Tax at 15%</th><td>–</td><td>–</td><td>–</td><td>–</td><td>45</td></tr>
+<tr class="ledger-total"><th scope="row">Profit or loss</th><td>−222</td><td>−540</td><td>−875</td><td>−676</td><td>253</td></tr>
+<tr class="ledger-total"><th scope="row">Cash, counted from zero</th><td>−222</td><td>−762</td><td>−1,637</td><td>−2,313</td><td>−2,060</td></tr>
+</tbody></table>
+<!--/model:b-pl-->
+          </div>
+          <p class="small tablet-note">Thousands of US dollars at <span data-m="fx">1,520</span> dinars to the dollar. The 50% stage of the give-back begins the year after the first profit, which falls outside this table.</p>
+        </div>
+        <div class="split">
+          <div class="tablet">
+            <h3 class="tablet-title">Where five years of spending goes</h3>
+            <!--model:b-costbars-->
+<ul class="bars">
+<li class="bars-row" style="--i:0"><span class="bars-name">Marketing</span><span class="bars-track"><span class="bars-fill" style="--w:100%"></span></span><span class="bars-val">$5.1M</span></li>
+<li class="bars-row" style="--i:1"><span class="bars-name">People</span><span class="bars-track"><span class="bars-fill" style="--w:73.81%"></span></span><span class="bars-val">$3.8M</span></li>
+<li class="bars-row" style="--i:2"><span class="bars-name">Payments, returns and fraud</span><span class="bars-track"><span class="bars-fill" style="--w:71.96%"></span></span><span class="bars-val">$3.7M</span></li>
+<li class="bars-row" style="--i:3"><span class="bars-name">Points returned to users</span><span class="bars-track"><span class="bars-fill" style="--w:67.84%"></span></span><span class="bars-val">$3.5M</span></li>
+<li class="bars-row" style="--i:4"><span class="bars-name">Technology</span><span class="bars-track"><span class="bars-fill" style="--w:18.19%"></span></span><span class="bars-val">$935K</span></li>
+<li class="bars-row" style="--i:5"><span class="bars-name">Office and admin</span><span class="bars-track"><span class="bars-fill" style="--w:12.84%"></span></span><span class="bars-val">$660K</span></li>
+<li class="bars-row" style="--i:6"><span class="bars-name">Legal, licences and audit</span><span class="bars-track"><span class="bars-fill" style="--w:12.74%"></span></span><span class="bars-val">$655K</span></li>
+<li class="bars-row" style="--i:7"><span class="bars-name">Wallet rollout</span><span class="bars-track"><span class="bars-fill" style="--w:12.65%"></span></span><span class="bars-val">$650K</span></li>
+</ul>
+<!--/model:b-costbars-->
+            <p class="small tablet-note">Spending over the five years totals <span data-m="b.spend5">$19M</span>, against revenue of <span data-m="b.rev5">$17M</span>.</p>
+          </div>
+          <div class="tablet">
+            <h3 class="tablet-title">One order, in the model</h3>
+            <!--model:b-unit-->
+<div class="receipt">
+<div class="receipt-row"><span>Average order</span><span>30,000 IQD</span></div>
+<div class="receipt-row"><span>Commission at 8%</span><span>2,400</span></div>
+<div class="receipt-row receipt-sum"><span>Points back, a quarter of it</span><span>600</span></div>
+<div class="receipt-row"><span>Payments, returns and fraud</span><span>750</span></div>
+<div class="receipt-row"><span>Left for the team and marketing</span><span>1,050</span></div>
+</div>
+<!--/model:b-unit-->
+            <p class="tablet-note">Each delivered order leaves about <span data-m="b.unitleft">$0.69</span> for everything else. Winning a new buyer costs about <span data-m="b.cac">$4.00</span> in the first year, so a buyer pays back on order number <span data-m="b.payorders">6</span>.</p>
+          </div>
+        </div>
         <div class="tablet scroll">
+          <h3 class="tablet-title">What the model assumes</h3>
+          <!--model:b-assume-->
+<table class="ledger">
+<thead><tr><th scope="col">Input</th><th scope="col">Value in the model</th><th scope="col">Where it comes from</th></tr></thead><tbody>
+<tr><th scope="row">Exchange rate</th><td>1,520 IQD to the dollar<span class="tag">checked</span></td><td>The official rate for the public since 7 October 2026. Exchange shops sell near 1,670.</td></tr>
+<tr><th scope="row">Average order</th><td>30,000 IQD in 2027, up 1,000 a year<span class="tag">assumed</span></td><td>About $20. No public figure for Iraq was found.</td></tr>
+<tr><th scope="row">Commission</th><td>8% of the order<span class="tag">reported</span></td><td>Regional marketplaces are reported to charge 5% to 20% by category.</td></tr>
+<tr><th scope="row">Points back</th><td>25% of commission<span class="tag">plan rule</span></td><td>The building-stage rule on this page. The 50% stage starts the year after the first profit.</td></tr>
+<tr><th scope="row">Payments, returns and fraud</th><td>2.5% of sales<span class="tag">assumed</span></td><td>ZainCash publishes 0.6% to 1% for its merchant gateway. The rest covers refunds and refused parcels.</td></tr>
+<tr><th scope="row">Delivery</th><td>300 IQD kept per order from 2028<span class="tag">assumed</span></td><td>The buyer pays the courier. Couriers charge 5,000 to 8,000 IQD between provinces.</td></tr>
+<tr><th scope="row">Ads and store tools</th><td>0.5% of sales in 2028, 1.5% from 2030<span class="tag">assumed</span></td><td>Sold to merchants from Phase 2.</td></tr>
+<tr><th scope="row">Wallet, from mid 2029</th><td>0.8% fee, of which Sumer keeps 60%<span class="tag">assumed</span></td><td>Run as a licensed provider's agent. The provider sets the split.</td></tr>
+<tr><th scope="row">Team cost</th><td>$1,400 a person a month in 2027, up $100 a year<span class="tag">reported</span></td><td>Includes the employer's 12% social security. One salary survey puts a software engineer's median pay near $1,260 a month.</td></tr>
+<tr><th scope="row">Tax</th><td>15% of profit<span class="tag">checked</span></td><td>Iraq's corporate income tax rate. No relief for earlier losses is counted.</td></tr>
+</tbody></table>
+<!--/model:b-assume-->
+          <p class="small tablet-note">"Checked" means the source page was read. "Reported" means it came from a search result and the page was not opened. "Assumed" is a planning guess to test in the first 90 days.</p>
+        </div>
+        <div class="tablet scroll">
+          <h3 class="tablet-title">What moves the result</h3>
+          <!--model:b-sens-->
+<table class="ledger">
+<thead><tr><th scope="col">Case</th><th scope="col">First profitable year</th><th scope="col">Lowest cash point</th><th scope="col">Result in 2031</th></tr></thead><tbody>
+<tr><th scope="row">Base case</th><td>2031</td><td>−$2.3M, end of 2030</td><td>$253K</td></tr>
+<tr><th scope="row">Commission of 6%, not 8%</th><td>After 2031</td><td>−$4.2M, end of 2031</td><td>−$776K</td></tr>
+<tr><th scope="row">Orders 20% smaller in value</th><td>After 2031</td><td>−$3.5M, end of 2031</td><td>−$418K</td></tr>
+<tr><th scope="row">Marketing costs 50% more</th><td>After 2031</td><td>−$4.6M, end of 2031</td><td>−$752K</td></tr>
+<tr><th scope="row">Half the orders, same spending</th><td>After 2031</td><td>−$6.6M, end of 2031</td><td>−$2.1M</td></tr>
+<tr><th scope="row">Half the orders, spending cut at the gates</th><td>After 2031</td><td>−$4.5M, end of 2031</td><td>−$1.2M</td></tr>
+</tbody></table>
+<!--/model:b-sens-->
+          <p class="tablet-note">The margin is thin. A commission two points lower, or orders a fifth smaller, pushes the first profit past 2031. The gates exist for this: Sumer opens the next city only when the last one covers its own rewards and payment costs.</p>
+        </div>
+        <div class="tablet needs-js">
+          <h3 class="tablet-title">Try the numbers</h3>
+          <p>One month of the marketplace. The sliders start at the model's averages for 2028.</p>
+          <div style="margin-top:18px">
+            <!--model:b-calc-->
+<div class="calc" data-calc="b" data-fx="1520" data-rew="0.25" data-ops="0.025" data-share="0.6">
+<div class="calc-in">
+<label class="calc-row"><span class="calc-label">Orders a month</span><output class="calc-val" data-unit=""></output><input type="range" data-k="n" min="5000" max="400000" step="2500" value="27500"></label>
+<label class="calc-row"><span class="calc-label">Average order, dinars</span><output class="calc-val" data-unit=""></output><input type="range" data-k="v" min="15000" max="60000" step="1000" value="31000"></label>
+<label class="calc-row"><span class="calc-label">Commission</span><output class="calc-val" data-unit="%"></output><input type="range" data-k="r" min="4" max="12" step="0.5" value="8"></label>
+<label class="calc-row"><span class="calc-label">Team, marketing and running costs a month</span><output class="calc-val" data-unit="K"></output><input type="range" data-k="f" min="20" max="600" step="5" value="75"></label>
+</div><div class="calc-out" aria-live="polite">
+<div class="calc-line"><span>Commission</span><b data-o="income">–</b></div>
+<div class="calc-line"><span>Points back to users</span><b data-o="back">–</b></div>
+<div class="calc-line"><span>Payments, returns and fraud</span><b data-o="ops">–</b></div>
+<div class="calc-line"><span>Team, marketing, running costs</span><b data-o="fixed">–</b></div>
+<div class="calc-result"><span>Result for the month</span><b data-o="result">–</b></div>
+<div class="calc-meter" aria-hidden="true"><span class="calc-meter-fill" data-o="meter"></span></div>
+<p class="calc-even" data-o="even" data-noun="orders a month"></p>
+</div></div>
+<!--/model:b-calc-->
+          </div>
+        </div>
+        <div class="tablet scroll">
+          <h3 class="tablet-title">Funding, phase by phase</h3>
           <table class="ledger">
-            <thead><tr><th scope="col">Phase</th><th scope="col">Team</th><th scope="col">Estimated cash</th><th scope="col">Likely source</th></tr></thead>
+            <thead><tr><th scope="col">Phase</th><th scope="col">Team</th><th scope="col">Funding needed in the model</th><th scope="col">Likely source</th></tr></thead>
             <tbody>
-              <tr><th scope="row">0. Foundations</th><td>Founder, counsel, Sharia adviser, part-time designer</td><td>$15,000 to $30,000</td><td>Founder and family</td></tr>
-              <tr><th scope="row">1. One city</th><td>6 to 8 people: engineers, a product designer, two merchant onboarders, a support lead</td><td>$150,000 to $300,000</td><td>Angels and studios such as Nawat, which offers $25,000 to $250,000</td></tr>
-              <tr><th scope="row">2. Three cities</th><td>20 to 30 people</td><td>$1 million to $2 million</td><td>A seed round from Iraq-focused funds such as EQIQ, a $30 million fund</td></tr>
-              <tr><th scope="row">3. Wallet</th><td>50 or more, with a compliance team</td><td>$3 million to $5 million, plus 10 billion IQD only for an own licence</td><td>A larger round, or stay an agent and skip the capital</td></tr>
-              <tr><th scope="row">4. Full app</th><td>Grows with revenue</td><td>From profit</td><td>Profit and later rounds</td></tr>
+              <tr><th scope="row">0 and 1. Foundations and one city, 2027</th><td>4 people growing to 8: engineers, a product designer, two merchant onboarders and a support lead, with counsel and a Sharia adviser on contract</td><td><span data-m="b.need27">$222K</span></td><td>Founder, family, angels and studios such as Nawat, which offers $25,000 to $250,000</td></tr>
+              <tr><th scope="row">2. Three cities, from 2028</th><td>12 people growing to 24</td><td><span data-m="b.need28">$540K</span> in 2028</td><td>A seed round from Iraq-focused funds such as EQIQ, a $30 million fund</td></tr>
+              <tr><th scope="row">3. Wallet, from mid 2029</th><td>About <span data-m="b.heads29">32</span> people in 2029 and <span data-m="b.heads30">55</span> in 2030, with a compliance team</td><td><span data-m="b.need2930">$1.6M</span> across 2029 and 2030, plus 10 billion IQD, about <span data-m="licence">$6.6M</span>, only for an own licence</td><td>A larger round, or stay a provider's agent and skip the capital</td></tr>
+              <tr><th scope="row">4. Full app, from 2031</th><td>About <span data-m="b.heads31">75</span> people, growing with revenue</td><td>None in the base case</td><td>Profit and later rounds</td></tr>
             </tbody>
           </table>
+          <p class="tablet-note">If orders come at half the plan and spending is cut at the gates, the route needs <span data-m="b.slowlow">$4.5M</span> and shows no profit by 2031. Raise against that figure and release the money gate by gate.</p>
         </div>
         <div class="split">
           <div class="tablet">
@@ -325,6 +598,178 @@
             <p>The 90% rule caps what shareholders can ever receive, so investors will ask how they are paid. Either the 50% stage lasts until they are repaid an agreed multiple, or Sumer raises from capital that accepts a capped return.</p>
             <p>Iraqi startup funding is thin. One report put the whole country at $100,000 of startup investment in May 2025, so Sumer has to earn commission early.</p>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="marketing">
+    <div class="wrap">
+      <h2 class="shout">Marketing plan</h2>
+      <p class="lede">Iraqis already buy from social-media pages and pay cash at the door. Sumer offers buyers a seller they can check, and offers sellers more delivered orders with less chasing.</p>
+      <div class="stack">
+        <div class="facts">
+          <div class="fact"><span class="fact-n">48.3M</span>people in Iraq, with a median age of 21</div>
+          <div class="fact"><span class="fact-n">44.2M</span>social media accounts, equal to 92% of the population</div>
+          <div class="fact"><span class="fact-n">60–70%</span>of online purchases still paid in cash on delivery, by one analyst's estimate</div>
+          <div class="fact"><span class="fact-n">$1.3bn</span>of online sales in 2025, by one market tracker's estimate</div>
+        </div>
+        <div class="split">
+          <div class="tablet">
+            <h3 class="tablet-title">What Sumer sells against</h3>
+            <p>Shafaq News reported in June 2026 on what holds online shopping back in Iraq: fraud, fake goods, pages that vanish and no returns, with couriers caught in the disputes at the door.</p>
+            <ul class="wedges" style="margin-top:14px">
+              <li class="wedge">To buyers: the seller is checked, you pay at the door, and points come back on every order.</li>
+              <li class="wedge">To sellers: a store in ten minutes, every order in one place, and a badge that says you are real.</li>
+              <li class="wedge">The proof on every store page: orders delivered, share returned, days in business.</li>
+            </ul>
+          </div>
+          <div class="tablet">
+            <h3 class="tablet-title">Who to reach, in order</h3>
+            <ol class="rules" style="grid-template-columns:1fr">
+              <li class="rule">Owners of Instagram, Facebook and TikTok shop pages in the launch city who already ship several orders a day.</li>
+              <li class="rule">Those sellers' own customers, moved across by the seller with a points bonus on the first Sumer order.</li>
+              <li class="rule">People aged 18 to 34 in the same districts, reached on TikTok and Instagram.</li>
+            </ol>
+            <p class="small tablet-note">Ad reach in late 2026: TikTok 44.2 million adults, YouTube 26.6 million, Instagram 21.7 million, Facebook 20.5 million. Reach counts accounts an advertiser can show ads to. It is not a count of people.</p>
+          </div>
+        </div>
+        <div class="split">
+          <div class="tablet">
+            <h3 class="tablet-title">Where the first <span data-m="b.mkt2">$440K</span> goes</h3>
+            <p>Marketing spending for 2027 and 2028, by channel.</p>
+            <div style="margin-top:16px">
+              <!--model:b-mktbars-->
+<ul class="bars">
+<li class="bars-row" style="--i:0"><span class="bars-name">Merchant sign-up team and seller training</span><span class="bars-track"><span class="bars-fill" style="--w:100%"></span></span><span class="bars-val">$132K</span></li>
+<li class="bars-row" style="--i:1"><span class="bars-name">Paid social: TikTok, Instagram, Facebook</span><span class="bars-track"><span class="bars-fill" style="--w:83.33%"></span></span><span class="bars-val">$110K</span></li>
+<li class="bars-row" style="--i:2"><span class="bars-name">Creators and seller-made video</span><span class="bars-track"><span class="bars-fill" style="--w:66.67%"></span></span><span class="bars-val">$88K</span></li>
+<li class="bars-row" style="--i:3"><span class="bars-name">Referral points for buyers and sellers</span><span class="bars-track"><span class="bars-fill" style="--w:50%"></span></span><span class="bars-val">$66K</span></li>
+<li class="bars-row" style="--i:4"><span class="bars-name">Local press, events and street posters</span><span class="bars-track"><span class="bars-fill" style="--w:33.33%"></span></span><span class="bars-val">$44K</span></li>
+</ul>
+<!--/model:b-mktbars-->
+            </div>
+            <p class="small tablet-note">A starting split. Each month, money moves to the channel that brings repeat buyers most cheaply.</p>
+          </div>
+          <div class="tablet">
+            <h3 class="tablet-title">The first-year funnel</h3>
+            <!--model:b-funnel-->
+<ol class="funnel">
+<li class="funnel-step" style="--i:0"><b class="funnel-n">1,500,000</b><span class="funnel-name">people reached</span><span class="funnel-note">in the launch city, on social apps</span></li>
+<li class="funnel-step" style="--i:1"><b class="funnel-n">60,000</b><span class="funnel-name">installs</span><span class="funnel-note">4% of those reached</span></li>
+<li class="funnel-step" style="--i:2"><b class="funnel-n">15,000</b><span class="funnel-name">first orders</span><span class="funnel-note">25% of installs</span></li>
+<li class="funnel-step" style="--i:3"><b class="funnel-n">45,000</b><span class="funnel-name">delivered orders</span><span class="funnel-note">3 orders per buyer in the year</span></li>
+</ol>
+<!--/model:b-funnel-->
+            <p>At these rates a new buyer costs about <span data-m="b.cac">$4.00</span> in marketing and pays it back on order number <span data-m="b.payorders">6</span>.</p>
+            <p class="small tablet-note">The rates are targets. No advertising cost data for Iraq was found, so the first month of paid ads is a test with a small budget.</p>
+          </div>
+        </div>
+        <div class="tablet">
+          <h3 class="tablet-title">Six moves, in order</h3>
+          <ol class="rules">
+            <li class="rule">Sellers before buyers. Two onboarders sign stores in person, photograph the stock and check the owner's ID. The public launch waits for 100 live stores.</li>
+            <li class="rule">Sellers bring their own customers. Each store gets a link and a card to put in its parcels. A customer's first order through Sumer earns double points.</li>
+            <li class="rule">Referral, one level deep. Buyer and friend both earn points after the friend's first delivered order, once per phone number.</li>
+            <li class="rule">Creators show the delivery. Short videos follow one order from the tap to the doorstep, with the seller on camera. Paid ads repeat the videos that work.</li>
+            <li class="rule">Districts before the city. Spending goes where stores and couriers are already dense, so a new buyer finds stock close by.</li>
+            <li class="rule">Ramadan, Eid and back-to-school each get a campaign planned a quarter ahead with the sellers.</li>
+          </ol>
+        </div>
+        <div class="tablet scroll">
+          <h3 class="tablet-title">Numbers to read every week</h3>
+          <table class="ledger">
+            <thead><tr><th scope="col">Measure</th><th scope="col">Target</th><th scope="col">Why it matters</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Cost of a new buyer</th><td>Under $5</td><td>The model allows about <span data-m="b.cac">$4.00</span>. Above $5 a buyer takes too many orders to pay back.</td></tr>
+              <tr><th scope="row">Buyers who order again within 60 days</th><td>30% or more</td><td>This is Gate 2. Without repeat orders, marketing only rents its buyers.</td></tr>
+              <tr><th scope="row">Parcels refused at the door</th><td>Under 10%</td><td>A refused parcel costs a delivery both ways and earns no commission.</td></tr>
+              <tr><th scope="row">Orders per active store each week</th><td>8 or more</td><td>A store that sells stays, and tells other sellers.</td></tr>
+              <tr><th scope="row">Points spent, out of points issued</th><td>Over half</td><td>Unspent points mean buyers do not feel the reward.</td></tr>
+            </tbody>
+          </table>
+          <p class="small tablet-note">Proposed targets. No source gave a refusal rate for Iraqi cash-on-delivery orders, so the closed test has to measure it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="cases">
+    <div class="wrap">
+      <h2 class="shout">Case studies</h2>
+      <p class="lede">Five companies that began with a marketplace or with delivery, and what each one teaches Route B. Two are Iraqi.</p>
+      <div class="cases">
+        <article class="case">
+          <div class="case-head"><h3 class="case-name">Taobao and Alipay</h3><p class="case-where">China, from 2003</p></div>
+          <ul class="case-facts">
+            <li>Taobao opened as a marketplace in May 2003.</li>
+            <li>Alipay began within a year as Taobao's escrow. The seller was paid only after the buyer received the goods in good condition.</li>
+            <li>That escrow is described as a main reason Taobao beat eBay in China.</li>
+            <li>By June 2020 Alipay reported over 1.3 billion users and 80 million merchants.</li>
+          </ul>
+          <p class="case-lesson"><b>For Sumer</b>Trust came first and payments grew out of it. Sumer's version is the checked seller, the return window, and points issued only after delivery.</p>
+        </article>
+        <article class="case">
+          <div class="case-head"><h3 class="case-name">Mercado Libre</h3><p class="case-where">Latin America, from 1999</p></div>
+          <ul class="case-facts">
+            <li>Founded in Buenos Aires in August 1999 as a marketplace.</li>
+            <li>It built Mercado Pago as a safe way to pay for its own sales.</li>
+            <li>In 2014 Mercado Pago went out to shops with a card reader and a QR app.</li>
+            <li>2025: revenue of $28.9 billion and net income of $1.99 billion.</li>
+          </ul>
+          <p class="case-lesson"><b>For Sumer</b>The wallet started as the marketplace's own checkout and reached shops later. That is Phase 3 of this route.</p>
+        </article>
+        <article class="case case-warn">
+          <div class="case-head"><h3 class="case-name">Jumia</h3><p class="case-where">Africa. The warning.</p></div>
+          <ul class="case-facts">
+            <li>2025: $818.6 million of goods sold across 22.6 million orders.</li>
+            <li>Revenue was $188.9 million and the operating loss $63.2 million.</li>
+            <li>Fulfilment cost $45.5 million, technology $37.0 million, general and administrative costs $66.1 million.</li>
+            <li>It left South Africa and Tunisia in 2024 and Algeria in 2026, and expects to break even in the last quarter of 2026.</li>
+          </ul>
+          <p class="case-lesson"><b>For Sumer</b>Orders alone do not pay. Jumia carries its own fulfilment across many countries. Sumer holds no stock and no fleet, and opens a city only when the last one covers its costs.</p>
+        </article>
+        <article class="case">
+          <div class="case-head"><h3 class="case-name">Miswag</h3><p class="case-where">Iraq, from 2014</p></div>
+          <ul class="case-facts">
+            <li>Founded in 2014 and described as Iraq's largest e-commerce platform.</li>
+            <li>Reported to have raised over $7 million between 2019 and 2022. Other reports give a lower total.</li>
+            <li>Qi Card bought it in 2024 for an undisclosed seven-figure sum.</li>
+            <li>It now runs as a mini-app inside SuperQi, with its growth credited partly to buy-now-pay-later.</li>
+          </ul>
+          <p class="case-lesson"><b>For Sumer</b>Ten years of work ended inside a wallet. SuperQi now has its own marketplace, so Sumer's edge has to be the rewards and a store open to every wallet.</p>
+        </article>
+        <article class="case">
+          <div class="case-head"><h3 class="case-name">Lezzoo</h3><p class="case-where">Erbil, from 2018</p></div>
+          <ul class="case-facts">
+            <li>Began as food delivery in Erbil in early 2018 and joined Y Combinator that year.</li>
+            <li>By June 2020 it reported close to 50,000 orders a month.</li>
+            <li>It launched Lezzoo Pay, a wallet, in the same month.</li>
+            <li>It works in Erbil, Sulaymaniyah, Duhok, Kirkuk and Zakho.</li>
+          </ul>
+          <p class="case-lesson"><b>For Sumer</b>An Iraqi team took about two and a half years to reach 50,000 monthly orders with food, which people buy often. The base case asks Sumer for 45,000 by the end of its second year, with goods people buy less often. Treat that as a stretch.</p>
+        </article>
+      </div>
+      <h3 class="sub-shout">A seller's month, worked through</h3>
+      <div class="split">
+        <div class="tablet">
+          <div class="receipt">
+            <div class="receipt-row"><span>240 delivered orders at 30,000 IQD</span><span>7,200,000</span></div>
+            <div class="receipt-row"><span>Sumer's commission at 8%</span><span>576,000</span></div>
+            <div class="receipt-row receipt-sum"><span>Points back to the seller</span><span>36,000</span></div>
+            <div class="receipt-row"><span>Net cost to the seller</span><span>540,000</span></div>
+            <div class="receipt-row"><span>Extra orders needed at a 25% margin</span><span>72</span></div>
+          </div>
+          <p class="small tablet-note">An illustration. The seller, the order count and the 25% margin are invented to show the arithmetic.</p>
+        </div>
+        <div class="tablet">
+          <h3 class="tablet-title">What 8% has to buy</h3>
+          <p>A seller on Instagram pays no commission. On Sumer this seller pays about 540,000 dinars a month, close to $355, and needs 72 more delivered orders to come out even. That is 30% more business.</p>
+          <ul class="wedges" style="margin-top:14px">
+            <li class="wedge">Sumer has to bring those orders, or save the seller as much in refused parcels and wasted hours.</li>
+            <li class="wedge">The first 90 days test the rate with 30 sellers. A lower rate for low-margin goods is the likely result, with ads and store tools making up the difference.</li>
+            <li class="wedge">The cost of a lower rate is in the money section: at 6% the model has no profitable year by 2031.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -359,7 +804,7 @@
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="rivals">
     <div class="wrap">
       <h2 class="shout">Who is already there</h2>
       <p class="lede">Sumer is the rewards and commerce layer above the wallets. Its line to customers: pay with any wallet, earn Almozan everywhere.</p>
@@ -367,17 +812,18 @@
         <table class="ledger">
           <thead><tr><th scope="col">Player</th><th scope="col">Scale</th><th scope="col">What it means for Route B</th></tr></thead>
           <tbody>
-            <tr><th scope="row">SuperQi, by Qi Card and Ant International</th><td>Over 11 million cardholders, 5 million app users, 20,000 point-of-sale merchants</td><td>The scale leader. Accept it as a payment method and seek a place on its platform.</td></tr>
+            <tr><th scope="row">SuperQi, by Qi Card and Ant International</th><td>Over 11 million cardholders, 5 million app users, 20,000 point-of-sale merchants. In 2024 it bought Miswag, described as Iraq's largest online store.</td><td>The scale leader, and now a rival in online shopping too. Accept it as a payment method, seek a place on its platform, and stay open to every wallet.</td></tr>
             <tr><th scope="row">First Iraqi Bank</th><td>About 1.3 million customers and 30,000 merchants. Its App-in-App project lets businesses integrate.</td><td>A way to reach customers. Its Visa payments were disrupted in early 2026, so never the only gateway.</td></tr>
             <tr><th scope="row">ZainCash</th><td>Over a million users, 10,000 agents, over 35 million transactions in 2024</td><td>A gateway now, and an agent network for cash in Phase 3.</td></tr>
-            <tr><th scope="row">Baly</th><td>Ride-hailing in Baghdad, backed by Rocket Internet</td><td>The candidate rides partner for Phase 3.</td></tr>
+            <tr><th scope="row">Baly</th><td>Ride-hailing and food delivery from Baghdad, backed by Rocket Internet, with $10.5 million raised in 2022</td><td>The candidate rides partner for Phase 3.</td></tr>
+            <tr><th scope="row">Lezzoo and Toters</th><td>Delivery apps. Lezzoo works in five northern cities. Toters raised $18 million in 2022, led by the IFC, to grow in Iraq.</td><td>Rivals for food and grocery orders, which Sumer does not start with. Possible delivery partners in their cities.</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="risks">
     <div class="wrap">
       <h2 class="shout">What can go wrong</h2>
       <div class="tablet scroll">
@@ -392,6 +838,9 @@
             <tr><th scope="row">Rewards cost more than the margin allows</th><td>Fix rewards as a share of commission, expire unused points, review rates each quarter.</td></tr>
             <tr><th scope="row">A wallet leader copies the rewards</th><td>Stay neutral across wallets and own the merchant relationships.</td></tr>
             <tr><th scope="row">Customers will not pay in advance</th><td>Keep cash on delivery and show seller ratings.</td></tr>
+            <tr><th scope="row">Sellers will not pay 8%</th><td>Test the rate with 30 sellers in the first 90 days. Charge less on low-margin goods and earn the rest from ads and store tools.</td></tr>
+            <tr><th scope="row">Buyers refuse parcels at the door</th><td>Sellers confirm each order in chat before it ships. A buyer who refuses twice loses cash on delivery.</td></tr>
+            <tr><th scope="row">The dinar is devalued again</th><td>The official rate moved from 1,320 to 1,520 to the dollar in October 2026. Earn and spend in dinars, keep dollar costs such as cloud and ads small, and rerun the model at each gate.</td></tr>
             <tr><th scope="row">"Sumer" is a widely used name in Iraq</th><td>Search and file the trademark in Phase 0, with a fallback name.</td></tr>
           </tbody>
         </table>
@@ -399,7 +848,7 @@
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="start">
     <div class="wrap">
       <h2 class="shout">The first 90 days</h2>
       <p class="lede">Nothing here needs outside funding.</p>
@@ -465,7 +914,7 @@
 <footer class="foot">
   <div class="wrap">
     <h2 class="foot-title">What is checked and what is assumed</h2>
-    <p>The legal rules come from law-firm summaries read in December 2026, and Iraqi counsel must confirm each one. Cash figures, the commission rate, dates and gate targets are planning estimates. The full source list is on the <a href="index.html#sources">cover page</a>.</p>
+    <p>The legal rules come from law-firm summaries read in December 2026, and Iraqi counsel must confirm each one. The money figures come from a five-year model, kept as model/build.py in the site's folder, and every input in it is an estimate. Company facts in the case studies come from company results and Wikipedia. Dates and gate targets are proposals. The full source list is on the <a href="index.html#sources">cover page</a>.</p>
   </div>
 </footer>
 
